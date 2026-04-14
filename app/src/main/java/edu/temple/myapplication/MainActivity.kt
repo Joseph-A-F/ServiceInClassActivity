@@ -7,7 +7,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.widget.Button
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
@@ -50,19 +51,41 @@ class MainActivity : AppCompatActivity() {
             serviceConnection,
             BIND_AUTO_CREATE
         )
-
-        findViewById<Button>(R.id.startButton).setOnClickListener {
-            if (isConnected) timerBinder.start(1000)
-        }
-
-        findViewById<Button>(R.id.stopButton).setOnClickListener {
-            if (isConnected) timerBinder.pause()
-        }
+//
+//        findViewById<Button>(R.id.startButton).setOnClickListener {
+//            if (isConnected) timerBinder.start(1000)
+//        }
+//
+//        findViewById<Button>(R.id.stopButton).setOnClickListener {
+//            if (isConnected) timerBinder.pause()
+//        }
 
     }
 
     override fun onDestroy() {
         super.onDestroy()
         unbindService(serviceConnection)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.main_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+
+        return when (item.itemId) {
+            R.id.action_start -> {
+                timerBinder.start(1000)
+                true
+            }
+
+            R.id.action_stop -> {
+                timerBinder.pause()
+                true
+            }
+
+            else -> false
+        }
     }
 }
