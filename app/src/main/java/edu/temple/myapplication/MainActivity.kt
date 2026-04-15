@@ -13,6 +13,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
+    private val defaultValue: Int = 10000
     private lateinit var timerTextView: TextView
     lateinit var timerBinder: TimerService.TimerBinder
     var isConnected: Boolean = false
@@ -29,7 +30,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         override fun onServiceDisconnected(p0: ComponentName?) {
-
             isConnected = false
         }
 
@@ -76,7 +76,10 @@ class MainActivity : AppCompatActivity() {
 
         return when (item.itemId) {
             R.id.action_start -> {
-                timerBinder.start(1000)
+                val savedValue = timerBinder.getSavedValue() ?: -1
+                val startValue = if (savedValue != -1) savedValue else
+                    defaultValue
+                timerBinder.start(startValue)
                 true
             }
 
